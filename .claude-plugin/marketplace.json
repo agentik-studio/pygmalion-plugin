@@ -1,0 +1,16 @@
+{
+  "name": "pygmalion",
+  "owner": { "name": "Agentik" },
+  "metadata": {
+    "description": "Pygmalion, a local assistant for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "pygmalion",
+      "source": "./",
+      "description": "Pygmalion for Claude Code: skills, a session-start check and a local connector. Installs nothing by itself.",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    }
+  ]
+}

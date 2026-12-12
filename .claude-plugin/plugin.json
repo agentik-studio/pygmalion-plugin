@@ -1,0 +1,10 @@
+{
+  "name": "pygmalion",
+  "version": "0.1.0",
+  "description": "Pygmalion for Claude Code: a local assistant that reads your recent sessions and proposes what to do next. Checks at session start whether it is running and offers (never forces) the installation.",
+  "author": { "name": "Agentik" },
+  "license": "Apache-2.0",
+  "homepage": "https://pygmalion.sh",
+  "repository": "https://github.com/agentik-studio/pygmalion-plugin",
+  "keywords": ["pygmalion", "assistant", "agentproto", "mcp"]
+}

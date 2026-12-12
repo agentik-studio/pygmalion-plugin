@@ -1,0 +1,10 @@
+# Cloudflare Worker for https://pygmalion.sh/install. Not deployed from this
+# repository: whoever holds the Cloudflare account runs `wrangler deploy` here
+# (see ../PUBLISHING.md). No account id, no secret, no binding.
+name = "pygmalion-install"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "pygmalion.sh/install", zone_name = "pygmalion.sh" },
+]

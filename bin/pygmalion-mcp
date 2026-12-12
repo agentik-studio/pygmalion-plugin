@@ -1,0 +1,22 @@
+#!/bin/sh
+# Starts the Pygmalion connector (the user surface of `pygmalion mcp`) from
+# wherever the installer put the `pygmalion` bin. Installs nothing. When
+# Pygmalion is absent it says so on stderr and exits cleanly: the SessionStart
+# hook is what carries the installation offer.
+# The installer's own Node lives in ~/.agentproto/node: the npm bin has an
+# `env node` shebang, and Claude Code starts us without that Node on PATH on a
+# machine that has no system Node. ~/.agentproto/bin is looked at first.
+if [ -d "$HOME/.agentproto/node/bin" ]; then
+  PATH="$HOME/.agentproto/node/bin:$PATH"
+  export PATH
+fi
+for dir in "$HOME/.agentproto/bin" "$HOME/.agentproto/npm/bin"; do
+  if [ -x "$dir/pygmalion" ]; then
+    exec "$dir/pygmalion" mcp "$@"
+  fi
+done
+if command -v pygmalion >/dev/null 2>&1; then
+  exec pygmalion mcp "$@"
+fi
+echo "pygmalion-mcp: Pygmalion is not installed on this computer (looked in ~/.agentproto/npm/bin, ~/.agentproto/bin and PATH). See the pygmalion plugin README." >&2
+exit 0
